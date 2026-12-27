@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emails Automation Service</title>
+<meta name="claude:search" content="A one-page portfolio website for Emails Automation Service, a QR table menu and email service for hotels, restaurants and bars. It shows a 3D animated table with flying emails, then customer benefits, owner benefits and how it works.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:whitesmoke;--ink:#2a1020;--soft:#ececec;--line:#d5c3cb;--accent:#f2b84b;color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,sans-serif}
+h1,h2{font-family:Marcellus,serif;font-weight:400;line-height:1.2;margin:0 0 16px}
+h1{font-size:clamp(42px,7vw,76px);text-shadow:0 0 36px rgba(255,90,140,.2)} h2{font-size:clamp(26px,4vw,36px)}
+.wrap{max-width:1040px;margin:auto;padding:0 24px}
+nav{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px} nav a:first-child{margin-left:0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center;gap:24px}
+#scene{height:480px;background:radial-gradient(closest-side,rgba(225,60,120,.45),rgba(242,184,75,.12) 60%,transparent)}
+.btn{display:inline-block;background:var(--accent);color:#1c1400;padding:16px 32px;border-radius:40px;text-decoration:none;font-weight:700;box-shadow:0 0 28px rgba(242,184,75,.55);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+section{padding:56px 0}
+.band{background:var(--soft)}
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));column-gap:40px}
+li{border-top:1px solid var(--line);padding:18px 0}
+li b{display:block;font:400 24px Marcellus,serif;color:#7a1f45}
+li{transition:border-color .2s} li:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:28px 0}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <strong>Emails Automation Service</strong>
+  <span><a href="#guests">Customers</a><a href="#owners">Owners</a><a href="#how">How it works</a></span>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <h1>Scan, relax and enjoy your visit</h1>
+    <p>QR menus and automatic emails for hotels, restaurants and bars in Mumbai.</p>
+    <a class="btn" href="#how">See how it works</a>
+  </div>
+  <div id="scene" role="img" aria-label="A 3D table with a menu card and flying emails"></div>
+</header>
+
+<section id="guests" class="band"><div class="wrap">
+  <h2>For your customers</h2>
+  <ul>
+    <li><b>Instant menu</b>Scan the table code and browse without waiting for a printed card.</li>
+    <li><b>Comfortable dining</b>Call a waiter from the phone, with the table already identified.</li>
+    <li><b>Feedback and offers</b>Share feedback and get birthday offers. Loyalty rewards are coming soon.</li>
+    <li><b>Personal and contactless</b>Find food easily on your own phone.</li>
+  </ul>
+</div></section>
+
+<section id="owners"><div class="wrap">
+  <h2>For hotel, restaurant and bar owners</h2>
+  <ul>
+    <li><b>Lower costs</b>Print less and update the menu in moments.</li>
+    <li><b>Know your customers</b>Keep visit history by table. Analytics are coming soon.</li>
+    <li><b>Bring guests back</b>Send welcome and birthday emails automatically.</li>
+    <li><b>Grow your business</b>Use feedback to improve service, build your brand and support sales.</li>
+  </ul>
+</div></section>
+
+<section id="how" class="band"><div class="wrap">
+  <h2>How it works</h2>
+  <ul>
+    <li><b>1. Scan</b>The guest scans the QR code on the table.</li>
+    <li><b>2. Share</b>They enter their name, email and mobile number.</li>
+    <li><b>3. Enjoy</b>The menu opens and a welcome email is sent.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">Emails Automation Service, Mumbai. To book a demo, speak to our team.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const box=document.getElementById('scene');
+  let r;
+  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){box.style.display='none';return;}
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  box.appendChild(r.domElement);
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,1,0.1,50);
+  scene.add(new THREE.HemisphereLight(0xffe6ee,0x3a1430,.8));
+  const pink=new THREE.PointLight(0xff3d85,1.4,9); pink.position.set(-3,1,1); scene.add(pink);
+  const sun=new THREE.DirectionalLight(0xffe4b8,.7); sun.position.set(3,6,4); scene.add(sun);
+  const world=new THREE.Group(); scene.add(world);
+  function add(geo,color,x,y,z,parent){
+    const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:color,roughness:.45}));
+    m.position.set(x,y,z); (parent||world).add(m); return m;
+  }
+  const cyl=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,48);
+  add(cyl(2,2,.18),0x3a1a22,0,-.8,0);
+  add(new THREE.TorusGeometry(2,.03,8,90),0xf2b84b,0,-.71,0).rotation.x=Math.PI/2;
+  add(cyl(.16,.16,1.3),0x8a6a3a,0,-1.5,0);
+  add(cyl(.9,1,.12),0x8a6a3a,0,-2.15,0);
+  add(cyl(.55,.4,.07),0xffffff,-.9,-.66,.7);
+  add(cyl(.18,.13,.6),0xe8a020,.9,-.4,.8);
+  // menu card
+  const card=new THREE.Group(); card.position.set(0,.15,0); world.add(card);
+  add(new THREE.BoxGeometry(1.1,1.55,.08),0x7a1f45,0,0,0,card);
+  [.45,.15,-.1,-.35].forEach((y,i)=>add(new THREE.BoxGeometry(i?.75:.5,.08,.02),i?0xeaf4f0:0xe8a020,0,y,.05,card));
+  // flying envelopes
+  const mails=[0,1,2,3].map(i=>{
+    const g=new THREE.Group(); world.add(g);
+    add(new THREE.BoxGeometry(.55,.36,.04),0xfff8ea,0,0,0,g);
+    [-1,1].forEach(s=>{add(new THREE.BoxGeometry(.33,.025,.01),0xe8a020,s*.13,.06,.027,g).rotation.z=s*.55;});
+    return g;
+  });
+  function resize(){
+    const w=box.clientWidth,h=box.clientHeight;
+    r.setSize(w,h); cam.aspect=w/h;
+    const d=Math.max(1,1/cam.aspect);
+    cam.position.set(0,1.4*d,7*d); cam.lookAt(0,-.4,0); cam.updateProjectionMatrix();
+  }
+  addEventListener('resize',resize); resize();
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(ms){
+    const t=calm?0:ms/1000;
+    mails.forEach((m,i)=>{
+      const a=t*.6+i*Math.PI/2;
+      m.position.set(Math.cos(a)*2,.5+Math.sin(t*1.5+i)*.3,Math.sin(a)*2);
+      m.rotation.y=Math.sin(a)*.4;
+    });
+    card.rotation.y=Math.sin(t*.7)*.4;
+    r.render(scene,cam);
+  }
+  r.setAnimationLoop(draw);
+})();
+</script>
+</body>
+</html>
