@@ -1,259 +1,706 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GuestJoy Mumbai | Smart QR Menu & Email Automation</title>
-<meta name="description" content="GuestJoy Mumbai makes dining easier with smart QR menus, guest registration, automated emails and customer engagement for hotels, restaurants and bars.">
-<meta name="theme-color" content="#2a1020">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<title>Emails Automation Service | GuestJoy Mumbai</title>
+
+<meta name="description" content="GuestJoy Mumbai provides smart QR menus, guest registration and automated email services for hotels, restaurants and bars.">
+
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#f8f5f6;--ink:#2a1020;--soft:#eee8eb;--line:#d5c3cb;--accent:#f2b84b;--pink:#7a1f45;--dark:#2a1020;--white:#fff}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px;width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
-body{margin:0;width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-h1,h2{font-family:Marcellus,serif;font-weight:400;line-height:1.2;margin:0 0 16px}
-h1{font-size:clamp(38px,7vw,76px)}
-h2{font-size:clamp(26px,4vw,38px)}
-p{margin-top:0}
-a{-webkit-tap-highlight-color:transparent}
-.wrap{width:100%;max-width:1100px;margin:auto;padding:0 24px}
-nav{min-height:75px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;padding-top:15px;padding-bottom:15px}
-nav strong{font-family:Marcellus,serif;font-size:22px}
-nav span{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
-nav a{color:var(--ink);text-decoration:none;font-size:15px;transition:color .2s}
-nav a:hover{color:var(--pink)}
-.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:25px;padding-top:25px;padding-bottom:45px}
-.hero-content{max-width:550px}
-.hero h1{text-shadow:0 0 36px rgba(255,90,140,.2)}
-.hero p{font-size:19px;max-width:500px;margin-bottom:28px}
-.btn{display:inline-block;background:var(--accent);color:#1c1400;padding:15px 32px;border-radius:40px;text-decoration:none;font-weight:700;box-shadow:0 0 28px rgba(242,184,75,.4);transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(242,184,75,.5)}
-#scene{height:470px;width:100%;overflow:hidden;background:radial-gradient(closest-side,rgba(225,60,120,.4),rgba(242,184,75,.12) 60%,transparent)}
-#scene canvas{width:100%;height:100%;display:block}
-section{padding:65px 0}
-.band{background:var(--soft)}
-.section-heading{margin-bottom:25px}
-ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:45px}
-li{border-top:1px solid var(--line);padding:20px 0;transition:border-color .2s}
-li:hover{border-color:var(--accent)}
-li b{display:block;font:400 24px Marcellus,serif;color:var(--pink);margin-bottom:7px}
-
-/* ===== VIDEO SECTION (corrected) ===== */
-.video-section{width:100%;padding:75px 15px;background:linear-gradient(135deg,#2a1020,#54213b);color:#fff;text-align:center;overflow:hidden}
-.video-label{display:inline-block;background:rgba(242,184,75,.15);border:1px solid rgba(242,184,75,.6);color:var(--accent);padding:7px 18px;border-radius:30px;font-size:12px;letter-spacing:2px;margin-bottom:20px}
-.video-section h2{color:#fff;font-size:clamp(28px,5vw,42px);margin-bottom:15px}
-.video-section p{color:#f0dce5;max-width:650px;margin:0 auto 30px}
-.video-container{width:100%;max-width:500px;height:500px;position:relative;overflow:hidden;margin:0 auto;border-radius:18px;background:#000;border:2px solid rgba(242,184,75,.6);box-shadow:0 15px 45px rgba(0,0,0,.4)}
-.video-container video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;display:block;opacity:1;filter:none}
-.video-caption{margin-top:20px;color:#f0dce5;font-size:14px}
-
-footer{border-top:1px solid var(--line);padding:35px 0;text-align:center}
-footer strong{font-family:Marcellus,serif;font-size:24px}
-footer p{margin:8px 0}
-
-@media(max-width:768px){
-.wrap{padding-left:18px;padding-right:18px}
-nav{flex-direction:column;justify-content:center;text-align:center;gap:14px}
-nav span{justify-content:center;gap:16px}
-nav a{font-size:14px}
-.hero{grid-template-columns:1fr;text-align:center}
-.hero-content{margin:auto}
-.hero p{margin-left:auto;margin-right:auto}
-#scene{height:350px}
-ul{grid-template-columns:1fr}
-section{padding:50px 0}
-.video-section{padding:55px 15px}
-.video-container{border-radius:14px}
+:root {
+  box-sizing: border-box;
+  --bg: whitesmoke;
+  --ink: #2a1020;
+  --soft: #ececec;
+  --line: #d5c3cb;
+  --accent: #f2b84b;
+  color-scheme: light;
 }
-@media(max-width:480px){
-body{font-size:16px}
-.wrap{padding-left:16px;padding-right:16px}
-nav strong{font-size:19px}
-nav span{gap:12px}
-nav a{font-size:13px}
-h1{font-size:42px}
-h2{font-size:27px}
-.hero p{font-size:17px}
-#scene{height:290px}
-section{padding:42px 0}
-li b{font-size:22px}
-.video-section{padding:45px 12px}
-.video-container{height:auto;aspect-ratio:1/1;border-radius:10px;border-width:1px}
-.video-caption{font-size:12px}
-footer{font-size:14px}
+
+*, *::before, *::after {
+  box-sizing: inherit;
 }
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  margin: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 Karla, sans-serif;
+}
+
+h1, h2 {
+  font-family: Marcellus, serif;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  text-shadow: 0 0 36px rgba(255,90,140,.2);
+}
+
+h2 {
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.wrap {
+  max-width: 1040px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+/* NAVIGATION */
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  margin-left: 18px;
+  transition: color .2s;
+}
+
+nav a:hover {
+  color: #a12b60;
+}
+
+/* HERO SECTION */
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: center;
+  gap: 24px;
+}
+
+#scene {
+  height: 480px;
+  background: radial-gradient(
+    closest-side,
+    rgba(225,60,120,.45),
+    rgba(242,184,75,.12) 60%,
+    transparent
+  );
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #1c1400;
+  padding: 16px 32px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 0 28px rgba(242,184,75,.55);
+  transition: transform .2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 56px 0;
+}
+
+.band {
+  background: var(--soft);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  column-gap: 40px;
+}
+
+li {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  transition: border-color .2s;
+}
+
+li:hover {
+  border-color: var(--accent);
+}
+
+li b {
+  display: block;
+  font: 400 24px Marcellus, serif;
+  color: #7a1f45;
+}
+
+/* PROMOTIONAL VIDEO SECTION */
+
+.video-section {
+  padding: 75px 20px;
+  background: linear-gradient(135deg, #2a1020, #54213b);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.video-section h2 {
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.video-section p {
+  color: #f0dce5;
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+.video-label {
+  display: inline-block;
+  background: rgba(242,184,75,.15);
+  border: 1px solid rgba(242,184,75,.6);
+  color: var(--accent);
+  padding: 7px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.video-container {
+  width: 100%;
+  max-width: 950px;
+  margin: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #000;
+  box-shadow: 0 15px 45px rgba(0,0,0,.4);
+  border: 2px solid rgba(242,184,75,.6);
+  position: relative;
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-caption {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #f0dce5;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  text-align: center;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 700px) {
+
+  .wrap {
+    padding: 0 18px;
+  }
+
+  nav {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav span {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  nav a {
+    margin-left: 0;
+    font-size: 14px;
+  }
+
+  #scene {
+    height: 350px;
+  }
+
+  .video-section {
+    padding: 50px 15px;
+  }
+
+  .video-container {
+    border-radius: 12px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
+
 <body>
 
+<!-- NAVIGATION -->
+
 <nav class="wrap">
-  <strong>GuestJoy Mumbai</strong>
+
+  <strong>Emails Automation Service</strong>
+
   <span>
     <a href="#guests">Customers</a>
     <a href="#owners">Owners</a>
     <a href="#how">How it works</a>
     <a href="#video">Watch Video</a>
   </span>
+
 </nav>
 
+
+<!-- HERO SECTION -->
+
 <header class="wrap hero">
-  <div class="hero-content">
+
+  <div>
+
     <h1>Scan, relax and enjoy your visit</h1>
-    <p>QR menus and automatic emails for hotels, restaurants and bars in Mumbai. Experience smarter dining with GuestJoy.</p>
+
+    <p>
+      QR menus and automatic emails for hotels,
+      restaurants and bars in Mumbai.
+    </p>
+
     <a class="btn" href="#how">See how it works</a>
+
   </div>
-  <div id="scene" role="img" aria-label="3D restaurant table with a digital menu and flying emails"></div>
+
+  <div
+    id="scene"
+    role="img"
+    aria-label="A 3D animated table with a menu card and flying emails">
+  </div>
+
 </header>
 
+
+<!-- CUSTOMER BENEFITS -->
+
 <section id="guests" class="band">
+
   <div class="wrap">
-    <h2 class="section-heading">For your customers</h2>
+
+    <h2>For your customers</h2>
+
     <ul>
-      <li><b>Instant digital menu</b>Scan the table QR code and browse the menu without waiting for a printed card.</li>
-      <li><b>Comfortable dining</b>Request waiter assistance from your phone, with your table already identified.</li>
-      <li><b>Feedback and offers</b>Share feedback and receive birthday offers and special promotions.</li>
-      <li><b>Personal and contactless</b>Explore food and beverages conveniently on your own smartphone.</li>
+
+      <li>
+        <b>Instant menu</b>
+        Scan the table code and browse without waiting for a printed card.
+      </li>
+
+      <li>
+        <b>Comfortable dining</b>
+        Call a waiter from the phone, with the table already identified.
+      </li>
+
+      <li>
+        <b>Feedback and offers</b>
+        Share feedback and get birthday offers. Loyalty rewards are coming soon.
+      </li>
+
+      <li>
+        <b>Personal and contactless</b>
+        Find food easily on your own phone.
+      </li>
+
     </ul>
+
   </div>
+
 </section>
+
+
+<!-- OWNER BENEFITS -->
 
 <section id="owners">
+
   <div class="wrap">
-    <h2 class="section-heading">For hotel, restaurant and bar owners</h2>
+
+    <h2>For hotel, restaurant and bar owners</h2>
+
     <ul>
-      <li><b>Lower operating costs</b>Reduce printing costs and update your digital menu whenever needed.</li>
-      <li><b>Know your customers</b>Maintain guest registration and table-wise visit information.</li>
-      <li><b>Bring guests back</b>Automate welcome emails, birthday wishes and promotional campaigns.</li>
-      <li><b>Improve reviews and SEO</b>Collect customer feedback, improve service quality and strengthen your online reputation and local SEO visibility.</li>
+
+      <li>
+        <b>Lower costs</b>
+        Print less and update the menu in moments.
+      </li>
+
+      <li>
+        <b>Know your customers</b>
+        Keep visit history by table. Analytics are coming soon.
+      </li>
+
+      <li>
+        <b>Bring guests back</b>
+        Send welcome and birthday emails automatically.
+      </li>
+
+      <li>
+        <b>Grow your business</b>
+        Use feedback to improve service, build your brand and support sales.
+      </li>
+
     </ul>
+
   </div>
+
 </section>
+
+
+<!-- HOW IT WORKS -->
 
 <section id="how" class="band">
+
   <div class="wrap">
-    <h2 class="section-heading">How it works</h2>
+
+    <h2>How it works</h2>
+
     <ul>
-      <li><b>1. Scan</b>The guest scans the QR code placed on the restaurant table.</li>
-      <li><b>2. Register</b>The guest enters their name, email and mobile number.</li>
-      <li><b>3. Explore</b>The digital menu opens on their smartphone.</li>
-      <li><b>4. Enjoy</b>An automated welcome email is sent, subject to guest consent.</li>
+
+      <li>
+        <b>1. Scan</b>
+        The guest scans the QR code on the table.
+      </li>
+
+      <li>
+        <b>2. Share</b>
+        They enter their name, email and mobile number.
+      </li>
+
+      <li>
+        <b>3. Enjoy</b>
+        The menu opens and a welcome email is sent.
+      </li>
+
     </ul>
+
   </div>
+
 </section>
+
+
+<!-- GOOGLE DRIVE PROMOTIONAL VIDEO -->
 
 <section id="video" class="video-section">
+
   <div class="wrap">
-    <div class="video-label">GUESTJOY MUMBAI EXPERIENCE</div>
-    <h2>Experience GuestJoy in Action</h2>
-    <p>Discover how QR menus and smart automation make every guest experience more comfortable. Scan, explore and enjoy!</p>
-    <div class="video-container" id="guestjoy-video-container">
-      <video src="https://drive.google.com/file/d/1keBBNkD9kLvH2-ckAN3HcRKkTV-mCtMN/view?usp=sharing" autoplay muted loop playsinline controls preload="auto"></video>
+
+    <div class="video-label">
+      GUESTJOY MUMBAI EXPERIENCE
     </div>
-    <div class="video-caption">GuestJoy Mumbai | Smart QR Menu & Email Automation</div>
+
+    <h2>Experience GuestJoy in Action</h2>
+
+    <p>
+      Discover how QR menus and smart automation
+      make every guest experience more comfortable.
+      Scan, explore and enjoy!
+    </p>
+
+    <div class="video-container">
+
+      <iframe
+        src="https://drive.google.com/file/d/1keBBNkD9kLvH2-ckAN3HcRKkTV-mCtMN/preview"
+        title="GuestJoy Mumbai Promotional Video"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+
+    </div>
+
+    <div class="video-caption">
+      GuestJoy Mumbai | Smart QR Menu & Email Automation
+    </div>
+
   </div>
+
 </section>
 
+
+<!-- FOOTER -->
+
 <footer>
+
   <div class="wrap">
-    <strong>GuestJoy Mumbai</strong>
-    <p>Smart QR Menu & Customer Experience Automation</p>
-    <p>Mumbai, India | Hotels | Restaurants | Bars</p>
-    <p>To book a demo, speak to our team.</p>
+
+    <strong>Emails Automation Service</strong>
+
+    <p>
+      Mumbai, India | Smart QR Menu & Customer Experience Automation
+    </p>
+
+    <p>
+      To book a demo, speak to our team.
+    </p>
+
     &copy; 2026 GuestJoy Mumbai. All rights reserved.
+
   </div>
+
 </footer>
 
+
+<!-- THREE.JS 3D ANIMATION -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
 <script>
-(function(){
+
+(function() {
+
   const box = document.getElementById('scene');
+
   if (!window.THREE || !box) return;
+
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
-  catch(e) { box.style.display = 'none'; return; }
+
+  try {
+    renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true
+    });
+  } catch(e) {
+    box.style.display = 'none';
+    return;
+  }
+
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
   box.appendChild(renderer.domElement);
+
   const scene = new THREE.Scene();
+
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
 
-  scene.add(new THREE.HemisphereLight(0xffe6ee, 0x3a1430, .8));
+  scene.add(
+    new THREE.HemisphereLight(0xffe6ee, 0x3a1430, .8)
+  );
+
   const pink = new THREE.PointLight(0xff3d85, 1.4, 9);
   pink.position.set(-3, 1, 1);
   scene.add(pink);
+
   const sun = new THREE.DirectionalLight(0xffe4b8, .7);
   sun.position.set(3, 6, 4);
   scene.add(sun);
+
   const world = new THREE.Group();
   scene.add(world);
 
   function add(geo, color, x, y, z, parent) {
-    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:color, roughness:.45}));
+
+    const material = new THREE.MeshStandardMaterial({
+      color: color,
+      roughness: .45
+    });
+
+    const mesh = new THREE.Mesh(geo, material);
+
     mesh.position.set(x, y, z);
+
     (parent || world).add(mesh);
+
     return mesh;
   }
-  const cyl = (a, b, h) => new THREE.CylinderGeometry(a, b, h, 48);
 
-  add(cyl(2,2,.18), 0x3a1a22, 0, -.8, 0);
-  const ring = add(new THREE.TorusGeometry(2,.03,8,90), 0xf2b84b, 0, -.71, 0);
+  const cyl = (a, b, h) =>
+    new THREE.CylinderGeometry(a, b, h, 48);
+
+  // TABLE TOP
+
+  add(cyl(2, 2, .18), 0x3a1a22, 0, -.8, 0);
+
+  const ring = add(
+    new THREE.TorusGeometry(2, .03, 8, 90),
+    0xf2b84b,
+    0,
+    -.71,
+    0
+  );
+
   ring.rotation.x = Math.PI / 2;
-  add(cyl(.16,.16,1.3), 0x8a6a3a, 0, -1.5, 0);
-  add(cyl(.9,1,.12), 0x8a6a3a, 0, -2.15, 0);
-  add(cyl(.55,.4,.07), 0xffffff, -.9, -.66, .7);
-  add(cyl(.18,.13,.6), 0xe8a020, .9, -.4, .8);
+
+  // TABLE LEG
+
+  add(cyl(.16, .16, 1.3), 0x8a6a3a, 0, -1.5, 0);
+
+  add(cyl(.9, 1, .12), 0x8a6a3a, 0, -2.15, 0);
+
+  // PLATE
+
+  add(cyl(.55, .4, .07), 0xffffff, -.9, -.66, .7);
+
+  // GLASS
+
+  add(cyl(.18, .13, .6), 0xe8a020, .9, -.4, .8);
+
+  // MENU CARD
 
   const card = new THREE.Group();
+
   card.position.set(0, .15, 0);
+
   world.add(card);
-  add(new THREE.BoxGeometry(1.1,1.55,.08), 0x7a1f45, 0, 0, 0, card);
-  [.45,.15,-.1,-.35].forEach((y,i) => {
-    add(new THREE.BoxGeometry(i ? .75 : .5, .08, .02), i ? 0xeaf4f0 : 0xe8a020, 0, y, .05, card);
+
+  add(
+    new THREE.BoxGeometry(1.1, 1.55, .08),
+    0x7a1f45,
+    0, 0, 0,
+    card
+  );
+
+  [.45, .15, -.1, -.35].forEach((y, i) => {
+
+    add(
+      new THREE.BoxGeometry(i ? .75 : .5, .08, .02),
+      i ? 0xeaf4f0 : 0xe8a020,
+      0, y, .05,
+      card
+    );
+
   });
 
-  const mails = [0,1,2,3].map(i => {
+  // FLYING EMAIL ENVELOPES
+
+  const mails = [0, 1, 2, 3].map(i => {
+
     const group = new THREE.Group();
+
     world.add(group);
-    add(new THREE.BoxGeometry(.55,.36,.04), 0xfff8ea, 0, 0, 0, group);
-    [-1,1].forEach(s => {
-      const flap = add(new THREE.BoxGeometry(.33,.025,.01), 0xe8a020, s*.13, .06, .027, group);
+
+    add(
+      new THREE.BoxGeometry(.55, .36, .04),
+      0xfff8ea,
+      0, 0, 0,
+      group
+    );
+
+    [-1, 1].forEach(s => {
+
+      const flap = add(
+        new THREE.BoxGeometry(.33, .025, .01),
+        0xe8a020,
+        s * .13,
+        .06,
+        .027,
+        group
+      );
+
       flap.rotation.z = s * .55;
+
     });
+
     return group;
+
   });
+
+  // RESPONSIVE CAMERA
 
   function resize() {
-    const w = box.clientWidth, h = box.clientHeight;
+
+    const w = box.clientWidth;
+    const h = box.clientHeight;
+
     if (!w || !h) return;
+
     renderer.setSize(w, h);
+
     camera.aspect = w / h;
+
     const d = Math.max(1, 1 / camera.aspect);
-    camera.position.set(0, 1.4*d, 7*d);
+
+    camera.position.set(0, 1.4 * d, 7 * d);
+
     camera.lookAt(0, -.4, 0);
+
     camera.updateProjectionMatrix();
+
   }
+
   window.addEventListener('resize', resize);
+
   resize();
 
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ANIMATION
+
+  const calm = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
   function draw(ms) {
+
     const t = calm ? 0 : ms / 1000;
-    mails.forEach((mail,i) => {
-      const a = t*.6 + i*Math.PI/2;
-      mail.position.set(Math.cos(a)*2, .5 + Math.sin(t*1.5+i)*.3, Math.sin(a)*2);
-      mail.rotation.y = Math.sin(a)*.4;
+
+    mails.forEach((mail, i) => {
+
+      const a = t * .6 + i * Math.PI / 2;
+
+      mail.position.set(
+        Math.cos(a) * 2,
+        .5 + Math.sin(t * 1.5 + i) * .3,
+        Math.sin(a) * 2
+      );
+
+      mail.rotation.y = Math.sin(a) * .4;
+
     });
-    card.rotation.y = Math.sin(t*.7)*.4;
+
+    card.rotation.y = Math.sin(t * .7) * .4;
+
     renderer.render(scene, camera);
+
   }
+
   renderer.setAnimationLoop(draw);
+
 })();
+
 </script>
+
 </body>
 </html>
