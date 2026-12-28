@@ -1,35 +1,45 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>GuestJoy Mumbai | Emails Automation Service</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta name="description" content="GuestJoy Mumbai provides smart QR menus, guest registration and automated emails for hotels, restaurants and bars.">
+<title>GuestJoy Mumbai | Smart QR Menu & Email Automation</title>
+
+<meta name="description"
+content="GuestJoy Mumbai makes dining easier with smart QR menus, guest registration, automated emails and customer engagement for hotels, restaurants and bars.">
 
 <meta name="theme-color" content="#2a1020">
 
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600;700&display=swap"
+rel="stylesheet">
 
 <style>
 
-/* =========================
+/* =================================
    GLOBAL SETTINGS
-========================= */
+================================= */
 
 :root {
-  box-sizing: border-box;
   --bg: #f8f5f6;
   --ink: #2a1020;
   --soft: #eee8eb;
   --line: #d5c3cb;
   --accent: #f2b84b;
   --pink: #7a1f45;
+  --dark: #2a1020;
+  --white: #ffffff;
 }
 
-*, *::before, *::after {
+* {
   box-sizing: border-box;
 }
 
@@ -61,46 +71,52 @@ h1, h2 {
 
 h1 {
   font-size: clamp(38px, 7vw, 76px);
-  text-shadow: 0 0 36px rgba(255,90,140,.2);
 }
 
 h2 {
-  font-size: clamp(26px, 4vw, 36px);
+  font-size: clamp(26px, 4vw, 38px);
 }
 
 p {
   margin-top: 0;
 }
 
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .wrap {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1100px;
   margin: auto;
   padding: 0 24px;
 }
 
-/* =========================
+/* =================================
    NAVIGATION
-========================= */
+================================= */
 
 nav {
+  min-height: 75px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
   justify-content: space-between;
-  padding-top: 20px;
-  padding-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 15px;
+  padding-bottom: 15px;
 }
 
 nav strong {
-  font-size: 19px;
+  font-family: Marcellus, serif;
+  font-size: 22px;
 }
 
 nav span {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  align-items: center;
+  gap: 22px;
 }
 
 nav a {
@@ -114,40 +130,31 @@ nav a:hover {
   color: var(--pink);
 }
 
-/* =========================
+/* =================================
    HERO SECTION
-========================= */
+================================= */
 
 .hero {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 24px;
-  padding-top: 20px;
-  padding-bottom: 30px;
+  gap: 25px;
+  padding-top: 25px;
+  padding-bottom: 45px;
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.hero h1 {
+  text-shadow: 0 0 36px rgba(255,90,140,.2);
 }
 
 .hero p {
   font-size: 19px;
   max-width: 500px;
-}
-
-#scene {
-  width: 100%;
-  height: 480px;
-  background: radial-gradient(
-    closest-side,
-    rgba(225,60,120,.45),
-    rgba(242,184,75,.12) 60%,
-    transparent
-  );
-  overflow: hidden;
-}
-
-#scene canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
+  margin-bottom: 28px;
 }
 
 .btn {
@@ -159,23 +166,48 @@ nav a:hover {
   text-decoration: none;
   font-weight: 700;
   box-shadow: 0 0 28px rgba(242,184,75,.4);
-  transition: transform .2s;
+  transition: transform .2s, box-shadow .2s;
 }
 
 .btn:hover {
   transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(242,184,75,.5);
 }
 
-/* =========================
-   GENERAL SECTIONS
-========================= */
+/* 3D SCENE */
+
+#scene {
+  height: 470px;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(
+    closest-side,
+    rgba(225,60,120,.4),
+    rgba(242,184,75,.12) 60%,
+    transparent
+  );
+}
+
+#scene canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =================================
+   BENEFITS SECTIONS
+================================= */
 
 section {
-  padding: 56px 0;
+  padding: 65px 0;
 }
 
 .band {
   background: var(--soft);
+}
+
+.section-heading {
+  margin-bottom: 25px;
 }
 
 ul {
@@ -183,13 +215,13 @@ ul {
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  column-gap: 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 45px;
 }
 
 li {
   border-top: 1px solid var(--line);
-  padding: 18px 0;
+  padding: 20px 0;
   transition: border-color .2s;
 }
 
@@ -201,12 +233,12 @@ li b {
   display: block;
   font: 400 24px Marcellus, serif;
   color: var(--pink);
-  margin-bottom: 5px;
+  margin-bottom: 7px;
 }
 
-/* =========================
-   PROMOTIONAL VIDEO SECTION
-========================= */
+/* =================================
+   VIDEO SECTION
+================================= */
 
 .video-section {
   width: 100%;
@@ -224,14 +256,14 @@ li b {
   color: var(--accent);
   padding: 7px 18px;
   border-radius: 30px;
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 2px;
   margin-bottom: 20px;
 }
 
 .video-section h2 {
-  color: #fff;
-  font-size: clamp(27px, 5vw, 40px);
+  color: white;
+  font-size: clamp(28px, 5vw, 42px);
   margin-bottom: 15px;
 }
 
@@ -241,22 +273,23 @@ li b {
   margin: 0 auto 30px;
 }
 
-/* RESPONSIVE VIDEO PLAYER */
+/* VIDEO PLAYER */
 
 .video-container {
   width: 100%;
   max-width: 950px;
   aspect-ratio: 16 / 9;
-  margin: auto;
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
+  margin: auto;
+  border-radius: 18px;
   background: #000;
-  box-shadow: 0 15px 45px rgba(0,0,0,.4);
   border: 2px solid rgba(242,184,75,.6);
+  box-shadow: 0 15px 45px rgba(0,0,0,.4);
 }
 
-.video-container iframe {
+.video-container iframe,
+.video-container video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -265,32 +298,41 @@ li b {
   display: block;
 }
 
-.video-caption {
-  margin-top: 20px;
-  font-size: 14px;
-  color: #f0dce5;
+.video-container video {
+  object-fit: contain;
+  background: #000;
 }
 
-/* =========================
+.video-caption {
+  margin-top: 20px;
+  color: #f0dce5;
+  font-size: 14px;
+}
+
+/* =================================
    FOOTER
-========================= */
+================================= */
 
 footer {
   border-top: 1px solid var(--line);
-  padding: 30px 0;
+  padding: 35px 0;
   text-align: center;
 }
 
 footer strong {
   font-family: Marcellus, serif;
-  font-size: 22px;
+  font-size: 24px;
 }
 
-/* =========================
-   TABLET RESPONSIVENESS
-========================= */
+footer p {
+  margin: 8px 0;
+}
 
-@media screen and (max-width: 768px) {
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media(max-width: 768px) {
 
   .wrap {
     padding-left: 18px;
@@ -299,13 +341,14 @@ footer strong {
 
   nav {
     flex-direction: column;
+    justify-content: center;
     text-align: center;
-    gap: 15px;
+    gap: 14px;
   }
 
   nav span {
     justify-content: center;
-    gap: 14px;
+    gap: 16px;
   }
 
   nav a {
@@ -315,6 +358,10 @@ footer strong {
   .hero {
     grid-template-columns: 1fr;
     text-align: center;
+  }
+
+  .hero-content {
+    margin: auto;
   }
 
   .hero p {
@@ -330,6 +377,10 @@ footer strong {
     grid-template-columns: 1fr;
   }
 
+  section {
+    padding: 50px 0;
+  }
+
   .video-section {
     padding: 55px 15px;
   }
@@ -339,11 +390,11 @@ footer strong {
   }
 }
 
-/* =========================
-   MOBILE RESPONSIVENESS
-========================= */
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
 
-@media screen and (max-width: 480px) {
+@media(max-width: 480px) {
 
   body {
     font-size: 16px;
@@ -355,7 +406,7 @@ footer strong {
   }
 
   nav strong {
-    font-size: 17px;
+    font-size: 19px;
   }
 
   nav span {
@@ -379,7 +430,7 @@ footer strong {
   }
 
   #scene {
-    height: 300px;
+    height: 290px;
   }
 
   section {
@@ -408,11 +459,11 @@ footer strong {
   }
 }
 
-/* =========================
-   REDUCED MOTION
-========================= */
+/* =================================
+   ACCESSIBILITY
+================================= */
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion: reduce) {
 
   html {
     scroll-behavior: auto;
@@ -425,13 +476,14 @@ footer strong {
 }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- =========================
+<!-- =================================
      NAVIGATION
-========================= -->
+================================= -->
 
 <nav class="wrap">
 
@@ -447,19 +499,20 @@ footer strong {
 </nav>
 
 
-<!-- =========================
-     HERO SECTION
-========================= -->
+<!-- =================================
+     HERO
+================================= -->
 
 <header class="wrap hero">
 
-  <div>
+  <div class="hero-content">
 
     <h1>Scan, relax and enjoy your visit</h1>
 
     <p>
       QR menus and automatic emails for hotels,
       restaurants and bars in Mumbai.
+      Experience smarter dining with GuestJoy.
     </p>
 
     <a class="btn" href="#how">
@@ -471,42 +524,42 @@ footer strong {
   <div
     id="scene"
     role="img"
-    aria-label="A 3D animated restaurant table with menu card and flying emails">
+    aria-label="3D restaurant table with a digital menu and flying emails">
   </div>
 
 </header>
 
 
-<!-- =========================
+<!-- =================================
      CUSTOMER BENEFITS
-========================= -->
+================================= -->
 
 <section id="guests" class="band">
 
   <div class="wrap">
 
-    <h2>For your customers</h2>
+    <h2 class="section-heading">For your customers</h2>
 
     <ul>
 
       <li>
-        <b>Instant menu</b>
-        Scan the table code and browse without waiting for a printed card.
+        <b>Instant digital menu</b>
+        Scan the table QR code and browse the menu without waiting for a printed card.
       </li>
 
       <li>
         <b>Comfortable dining</b>
-        Call a waiter from the phone, with the table already identified.
+        Request waiter assistance from your phone, with your table already identified.
       </li>
 
       <li>
         <b>Feedback and offers</b>
-        Share feedback and get birthday offers. Loyalty rewards are coming soon.
+        Share feedback and receive birthday offers and special promotions.
       </li>
 
       <li>
         <b>Personal and contactless</b>
-        Find food easily on your own phone.
+        Explore food and beverages conveniently on your own smartphone.
       </li>
 
     </ul>
@@ -516,36 +569,38 @@ footer strong {
 </section>
 
 
-<!-- =========================
+<!-- =================================
      OWNER BENEFITS
-========================= -->
+================================= -->
 
 <section id="owners">
 
   <div class="wrap">
 
-    <h2>For hotel, restaurant and bar owners</h2>
+    <h2 class="section-heading">
+      For hotel, restaurant and bar owners
+    </h2>
 
     <ul>
 
       <li>
-        <b>Lower costs</b>
-        Print less and update the menu in moments.
+        <b>Lower operating costs</b>
+        Reduce printing costs and update your digital menu whenever needed.
       </li>
 
       <li>
         <b>Know your customers</b>
-        Keep visit history by table. Analytics are coming soon.
+        Maintain guest registration and table-wise visit information.
       </li>
 
       <li>
         <b>Bring guests back</b>
-        Send welcome and birthday emails automatically.
+        Automate welcome emails, birthday wishes and promotional campaigns.
       </li>
 
       <li>
-        <b>Grow your business</b>
-        Use feedback to improve service, build your brand and support sales.
+        <b>Improve reviews and SEO</b>
+        Collect customer feedback, improve service quality and strengthen your online reputation and local SEO visibility.
       </li>
 
     </ul>
@@ -555,31 +610,36 @@ footer strong {
 </section>
 
 
-<!-- =========================
+<!-- =================================
      HOW IT WORKS
-========================= -->
+================================= -->
 
 <section id="how" class="band">
 
   <div class="wrap">
 
-    <h2>How it works</h2>
+    <h2 class="section-heading">How it works</h2>
 
     <ul>
 
       <li>
         <b>1. Scan</b>
-        The guest scans the QR code on the table.
+        The guest scans the QR code placed on the restaurant table.
       </li>
 
       <li>
-        <b>2. Share</b>
-        They enter their name, email and mobile number.
+        <b>2. Register</b>
+        The guest enters their name, email and mobile number.
       </li>
 
       <li>
-        <b>3. Enjoy</b>
-        The menu opens and a welcome email is sent.
+        <b>3. Explore</b>
+        The digital menu opens on their smartphone.
+      </li>
+
+      <li>
+        <b>4. Enjoy</b>
+        An automated welcome email is sent, subject to guest consent.
       </li>
 
     </ul>
@@ -589,9 +649,9 @@ footer strong {
 </section>
 
 
-<!-- =========================
-     GOOGLE DRIVE VIDEO
-========================= -->
+<!-- =================================
+     PROMOTIONAL VIDEO
+================================= -->
 
 <section id="video" class="video-section">
 
@@ -609,15 +669,39 @@ footer strong {
       Scan, explore and enjoy!
     </p>
 
-    <div class="video-container">
+    <div class="video-container" id="guestjoy-video-container">
+
+      <!--
+        GOOGLE DRIVE OPTION
+
+        This option uses your original Google Drive video.
+        Autoplay is requested but not guaranteed by Google Drive
+        or mobile browser policies.
+      -->
 
       <iframe
-        src="https://drive.google.com/file/d/1keBBNkD9kLvH2-ckAN3HcRKkTV-mCtMN/preview"
+        id="guestjoy-drive-video"
+        src="https://drive.google.com/file/d/1keBBNkD9kLvH2-ckAN3HcRKkTV-mCtMN/preview?autoplay=1"
         title="GuestJoy Mumbai Promotional Video"
         allow="autoplay; fullscreen; picture-in-picture"
         allowfullscreen
         loading="lazy">
       </iframe>
+
+      <!--
+        FOR RELIABLE MUTED AUTOPLAY:
+
+        To use Cloudflare R2 instead:
+        1. Upload your MP4 video to R2.
+        2. Configure a public custom domain.
+        3. Replace the iframe above with the video element below.
+        4. Set the MP4 URL in the source.
+
+        <video autoplay muted loop playsinline controls preload="metadata">
+          <source src="YOUR_R2_PUBLIC_MP4_URL" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      -->
 
     </div>
 
@@ -630,9 +714,9 @@ footer strong {
 </section>
 
 
-<!-- =========================
+<!-- =================================
      FOOTER
-========================= -->
+================================= -->
 
 <footer>
 
@@ -659,9 +743,9 @@ footer strong {
 </footer>
 
 
-<!-- =========================
+<!-- =================================
      THREE.JS 3D ANIMATION
-========================= -->
+================================= -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
@@ -701,7 +785,7 @@ footer strong {
     40, 1, 0.1, 50
   );
 
-  // LIGHTING
+  /* LIGHTING */
 
   scene.add(
     new THREE.HemisphereLight(
@@ -732,7 +816,7 @@ footer strong {
 
   scene.add(world);
 
-  // CREATE OBJECTS
+  /* OBJECT CREATION */
 
   function add(geo, color, x, y, z, parent) {
 
@@ -753,7 +837,7 @@ footer strong {
   const cyl = (a, b, h) =>
     new THREE.CylinderGeometry(a, b, h, 48);
 
-  // RESTAURANT TABLE
+  /* TABLE */
 
   add(
     cyl(2, 2, .18),
@@ -761,7 +845,7 @@ footer strong {
     0, -.8, 0
   );
 
-  // GOLDEN TABLE BORDER
+  /* GOLDEN TABLE BORDER */
 
   const ring = add(
     new THREE.TorusGeometry(2, .03, 8, 90),
@@ -771,7 +855,7 @@ footer strong {
 
   ring.rotation.x = Math.PI / 2;
 
-  // TABLE LEG
+  /* TABLE LEG */
 
   add(
     cyl(.16, .16, 1.3),
@@ -779,7 +863,7 @@ footer strong {
     0, -1.5, 0
   );
 
-  // TABLE BASE
+  /* TABLE BASE */
 
   add(
     cyl(.9, 1, .12),
@@ -787,7 +871,7 @@ footer strong {
     0, -2.15, 0
   );
 
-  // PLATE
+  /* PLATE */
 
   add(
     cyl(.55, .4, .07),
@@ -795,7 +879,7 @@ footer strong {
     -.9, -.66, .7
   );
 
-  // DRINK GLASS
+  /* GLASS */
 
   add(
     cyl(.18, .13, .6),
@@ -803,7 +887,7 @@ footer strong {
     .9, -.4, .8
   );
 
-  // MENU CARD
+  /* DIGITAL MENU CARD */
 
   const card = new THREE.Group();
 
@@ -833,7 +917,7 @@ footer strong {
 
   });
 
-  // FLYING EMAIL ENVELOPES
+  /* FLYING EMAIL ENVELOPES */
 
   const mails = [0, 1, 2, 3].map(i => {
 
@@ -867,7 +951,7 @@ footer strong {
 
   });
 
-  // RESPONSIVE RESIZING
+  /* RESPONSIVE CAMERA */
 
   function resize() {
 
@@ -898,7 +982,7 @@ footer strong {
 
   resize();
 
-  // ANIMATION
+  /* ANIMATION */
 
   const calm = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
@@ -908,7 +992,7 @@ footer strong {
 
     const t = calm ? 0 : ms / 1000;
 
-    // FLYING EMAIL ANIMATION
+    /* EMAIL MOVEMENT */
 
     mails.forEach((mail, i) => {
 
@@ -924,7 +1008,7 @@ footer strong {
 
     });
 
-    // MENU ROTATION
+    /* MENU ROTATION */
 
     card.rotation.y = Math.sin(t * .7) * .4;
 
