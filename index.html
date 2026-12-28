@@ -2,42 +2,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>Emails Automation Service | GuestJoy Mumbai</title>
+<title>GuestJoy Mumbai | Emails Automation Service</title>
 
-<meta name="description" content="GuestJoy Mumbai provides smart QR menus, guest registration and automated email services for hotels, restaurants and bars.">
+<meta name="description" content="GuestJoy Mumbai provides smart QR menus, guest registration and automated emails for hotels, restaurants and bars.">
 
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#2a1020">
+
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
 :root {
   box-sizing: border-box;
-  --bg: whitesmoke;
+  --bg: #f8f5f6;
   --ink: #2a1020;
-  --soft: #ececec;
+  --soft: #eee8eb;
   --line: #d5c3cb;
   --accent: #f2b84b;
-  color-scheme: light;
+  --pink: #7a1f45;
 }
 
 *, *::before, *::after {
-  box-sizing: inherit;
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 20px;
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  width: 100%;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--ink);
   font: 17px/1.6 Karla, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 h1, h2 {
@@ -48,7 +60,7 @@ h1, h2 {
 }
 
 h1 {
-  font-size: clamp(42px, 7vw, 76px);
+  font-size: clamp(38px, 7vw, 76px);
   text-shadow: 0 0 36px rgba(255,90,140,.2);
 }
 
@@ -56,13 +68,20 @@ h2 {
   font-size: clamp(26px, 4vw, 36px);
 }
 
+p {
+  margin-top: 0;
+}
+
 .wrap {
+  width: 100%;
   max-width: 1040px;
   margin: auto;
   padding: 0 24px;
 }
 
-/* NAVIGATION */
+/* =========================
+   NAVIGATION
+========================= */
 
 nav {
   display: flex;
@@ -74,27 +93,47 @@ nav {
   padding-bottom: 20px;
 }
 
+nav strong {
+  font-size: 19px;
+}
+
+nav span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
 nav a {
   color: var(--ink);
   text-decoration: none;
-  margin-left: 18px;
+  font-size: 15px;
   transition: color .2s;
 }
 
 nav a:hover {
-  color: #a12b60;
+  color: var(--pink);
 }
 
-/* HERO SECTION */
+/* =========================
+   HERO SECTION
+========================= */
 
 .hero {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   align-items: center;
   gap: 24px;
+  padding-top: 20px;
+  padding-bottom: 30px;
+}
+
+.hero p {
+  font-size: 19px;
+  max-width: 500px;
 }
 
 #scene {
+  width: 100%;
   height: 480px;
   background: radial-gradient(
     closest-side,
@@ -102,17 +141,24 @@ nav a:hover {
     rgba(242,184,75,.12) 60%,
     transparent
   );
+  overflow: hidden;
+}
+
+#scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .btn {
   display: inline-block;
   background: var(--accent);
   color: #1c1400;
-  padding: 16px 32px;
+  padding: 15px 32px;
   border-radius: 40px;
   text-decoration: none;
   font-weight: 700;
-  box-shadow: 0 0 28px rgba(242,184,75,.55);
+  box-shadow: 0 0 28px rgba(242,184,75,.4);
   transition: transform .2s;
 }
 
@@ -120,7 +166,9 @@ nav a:hover {
   transform: translateY(-3px);
 }
 
-/* GENERAL SECTIONS */
+/* =========================
+   GENERAL SECTIONS
+========================= */
 
 section {
   padding: 56px 0;
@@ -135,7 +183,7 @@ ul {
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   column-gap: 40px;
 }
 
@@ -152,28 +200,21 @@ li:hover {
 li b {
   display: block;
   font: 400 24px Marcellus, serif;
-  color: #7a1f45;
+  color: var(--pink);
+  margin-bottom: 5px;
 }
 
-/* PROMOTIONAL VIDEO SECTION */
+/* =========================
+   PROMOTIONAL VIDEO SECTION
+========================= */
 
 .video-section {
-  padding: 75px 20px;
+  width: 100%;
+  padding: 75px 15px;
   background: linear-gradient(135deg, #2a1020, #54213b);
   color: white;
   text-align: center;
   overflow: hidden;
-}
-
-.video-section h2 {
-  color: #fff;
-  margin-bottom: 12px;
-}
-
-.video-section p {
-  color: #f0dce5;
-  max-width: 650px;
-  margin: 0 auto 30px;
 }
 
 .video-label {
@@ -188,20 +229,36 @@ li b {
   margin-bottom: 20px;
 }
 
+.video-section h2 {
+  color: #fff;
+  font-size: clamp(27px, 5vw, 40px);
+  margin-bottom: 15px;
+}
+
+.video-section p {
+  color: #f0dce5;
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+/* RESPONSIVE VIDEO PLAYER */
+
 .video-container {
   width: 100%;
   max-width: 950px;
-  margin: auto;
   aspect-ratio: 16 / 9;
+  margin: auto;
+  position: relative;
   overflow: hidden;
   border-radius: 20px;
   background: #000;
   box-shadow: 0 15px 45px rgba(0,0,0,.4);
   border: 2px solid rgba(242,184,75,.6);
-  position: relative;
 }
 
 .video-container iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
@@ -214,53 +271,149 @@ li b {
   color: #f0dce5;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 footer {
   border-top: 1px solid var(--line);
-  padding: 28px 0;
+  padding: 30px 0;
   text-align: center;
 }
 
-/* MOBILE RESPONSIVE */
+footer strong {
+  font-family: Marcellus, serif;
+  font-size: 22px;
+}
 
-@media(max-width: 700px) {
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
+
+@media screen and (max-width: 768px) {
 
   .wrap {
-    padding: 0 18px;
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   nav {
-    justify-content: center;
+    flex-direction: column;
     text-align: center;
+    gap: 15px;
   }
 
   nav span {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
+    gap: 14px;
   }
 
   nav a {
-    margin-left: 0;
     font-size: 14px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   #scene {
     height: 350px;
   }
 
+  ul {
+    grid-template-columns: 1fr;
+  }
+
   .video-section {
-    padding: 50px 15px;
+    padding: 55px 15px;
   }
 
   .video-container {
-    border-radius: 12px;
+    border-radius: 14px;
   }
 }
 
-@media(prefers-reduced-motion: reduce) {
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media screen and (max-width: 480px) {
+
+  body {
+    font-size: 16px;
+  }
+
+  .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  nav strong {
+    font-size: 17px;
+  }
+
+  nav span {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  h2 {
+    font-size: 27px;
+  }
+
+  .hero p {
+    font-size: 17px;
+  }
+
+  #scene {
+    height: 300px;
+  }
+
+  section {
+    padding: 42px 0;
+  }
+
+  li b {
+    font-size: 22px;
+  }
+
+  .video-section {
+    padding: 45px 12px;
+  }
+
+  .video-container {
+    border-radius: 10px;
+    border-width: 1px;
+  }
+
+  .video-caption {
+    font-size: 12px;
+  }
+
+  footer {
+    font-size: 14px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
   html {
     scroll-behavior: auto;
   }
@@ -270,16 +423,19 @@ footer {
     transition-duration: .01ms !important;
   }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- =========================
+     NAVIGATION
+========================= -->
 
 <nav class="wrap">
 
-  <strong>Emails Automation Service</strong>
+  <strong>GuestJoy Mumbai</strong>
 
   <span>
     <a href="#guests">Customers</a>
@@ -291,7 +447,9 @@ footer {
 </nav>
 
 
-<!-- HERO SECTION -->
+<!-- =========================
+     HERO SECTION
+========================= -->
 
 <header class="wrap hero">
 
@@ -304,20 +462,24 @@ footer {
       restaurants and bars in Mumbai.
     </p>
 
-    <a class="btn" href="#how">See how it works</a>
+    <a class="btn" href="#how">
+      See how it works
+    </a>
 
   </div>
 
   <div
     id="scene"
     role="img"
-    aria-label="A 3D animated table with a menu card and flying emails">
+    aria-label="A 3D animated restaurant table with menu card and flying emails">
   </div>
 
 </header>
 
 
-<!-- CUSTOMER BENEFITS -->
+<!-- =========================
+     CUSTOMER BENEFITS
+========================= -->
 
 <section id="guests" class="band">
 
@@ -354,7 +516,9 @@ footer {
 </section>
 
 
-<!-- OWNER BENEFITS -->
+<!-- =========================
+     OWNER BENEFITS
+========================= -->
 
 <section id="owners">
 
@@ -391,7 +555,9 @@ footer {
 </section>
 
 
-<!-- HOW IT WORKS -->
+<!-- =========================
+     HOW IT WORKS
+========================= -->
 
 <section id="how" class="band">
 
@@ -423,7 +589,9 @@ footer {
 </section>
 
 
-<!-- GOOGLE DRIVE PROMOTIONAL VIDEO -->
+<!-- =========================
+     GOOGLE DRIVE VIDEO
+========================= -->
 
 <section id="video" class="video-section">
 
@@ -446,7 +614,7 @@ footer {
       <iframe
         src="https://drive.google.com/file/d/1keBBNkD9kLvH2-ckAN3HcRKkTV-mCtMN/preview"
         title="GuestJoy Mumbai Promotional Video"
-        allow="autoplay; fullscreen"
+        allow="autoplay; fullscreen; picture-in-picture"
         allowfullscreen
         loading="lazy">
       </iframe>
@@ -462,16 +630,22 @@ footer {
 </section>
 
 
-<!-- FOOTER -->
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
 
   <div class="wrap">
 
-    <strong>Emails Automation Service</strong>
+    <strong>GuestJoy Mumbai</strong>
 
     <p>
-      Mumbai, India | Smart QR Menu & Customer Experience Automation
+      Smart QR Menu & Customer Experience Automation
+    </p>
+
+    <p>
+      Mumbai, India | Hotels | Restaurants | Bars
     </p>
 
     <p>
@@ -485,7 +659,9 @@ footer {
 </footer>
 
 
-<!-- THREE.JS 3D ANIMATION -->
+<!-- =========================
+     THREE.JS 3D ANIMATION
+========================= -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
@@ -500,37 +676,63 @@ footer {
   let renderer;
 
   try {
+
     renderer = new THREE.WebGLRenderer({
       antialias: true,
       alpha: true
     });
+
   } catch(e) {
+
     box.style.display = 'none';
     return;
+
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, 2)
+  );
 
   box.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
 
-  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
-
-  scene.add(
-    new THREE.HemisphereLight(0xffe6ee, 0x3a1430, .8)
+  const camera = new THREE.PerspectiveCamera(
+    40, 1, 0.1, 50
   );
 
-  const pink = new THREE.PointLight(0xff3d85, 1.4, 9);
+  // LIGHTING
+
+  scene.add(
+    new THREE.HemisphereLight(
+      0xffe6ee,
+      0x3a1430,
+      .8
+    )
+  );
+
+  const pink = new THREE.PointLight(
+    0xff3d85,
+    1.4,
+    9
+  );
+
   pink.position.set(-3, 1, 1);
   scene.add(pink);
 
-  const sun = new THREE.DirectionalLight(0xffe4b8, .7);
+  const sun = new THREE.DirectionalLight(
+    0xffe4b8,
+    .7
+  );
+
   sun.position.set(3, 6, 4);
   scene.add(sun);
 
   const world = new THREE.Group();
+
   scene.add(world);
+
+  // CREATE OBJECTS
 
   function add(geo, color, x, y, z, parent) {
 
@@ -551,33 +753,55 @@ footer {
   const cyl = (a, b, h) =>
     new THREE.CylinderGeometry(a, b, h, 48);
 
-  // TABLE TOP
+  // RESTAURANT TABLE
 
-  add(cyl(2, 2, .18), 0x3a1a22, 0, -.8, 0);
+  add(
+    cyl(2, 2, .18),
+    0x3a1a22,
+    0, -.8, 0
+  );
+
+  // GOLDEN TABLE BORDER
 
   const ring = add(
     new THREE.TorusGeometry(2, .03, 8, 90),
     0xf2b84b,
-    0,
-    -.71,
-    0
+    0, -.71, 0
   );
 
   ring.rotation.x = Math.PI / 2;
 
   // TABLE LEG
 
-  add(cyl(.16, .16, 1.3), 0x8a6a3a, 0, -1.5, 0);
+  add(
+    cyl(.16, .16, 1.3),
+    0x8a6a3a,
+    0, -1.5, 0
+  );
 
-  add(cyl(.9, 1, .12), 0x8a6a3a, 0, -2.15, 0);
+  // TABLE BASE
+
+  add(
+    cyl(.9, 1, .12),
+    0x8a6a3a,
+    0, -2.15, 0
+  );
 
   // PLATE
 
-  add(cyl(.55, .4, .07), 0xffffff, -.9, -.66, .7);
+  add(
+    cyl(.55, .4, .07),
+    0xffffff,
+    -.9, -.66, .7
+  );
 
-  // GLASS
+  // DRINK GLASS
 
-  add(cyl(.18, .13, .6), 0xe8a020, .9, -.4, .8);
+  add(
+    cyl(.18, .13, .6),
+    0xe8a020,
+    .9, -.4, .8
+  );
 
   // MENU CARD
 
@@ -597,7 +821,11 @@ footer {
   [.45, .15, -.1, -.35].forEach((y, i) => {
 
     add(
-      new THREE.BoxGeometry(i ? .75 : .5, .08, .02),
+      new THREE.BoxGeometry(
+        i ? .75 : .5,
+        .08,
+        .02
+      ),
       i ? 0xeaf4f0 : 0xe8a020,
       0, y, .05,
       card
@@ -639,7 +867,7 @@ footer {
 
   });
 
-  // RESPONSIVE CAMERA
+  // RESPONSIVE RESIZING
 
   function resize() {
 
@@ -654,7 +882,11 @@ footer {
 
     const d = Math.max(1, 1 / camera.aspect);
 
-    camera.position.set(0, 1.4 * d, 7 * d);
+    camera.position.set(
+      0,
+      1.4 * d,
+      7 * d
+    );
 
     camera.lookAt(0, -.4, 0);
 
@@ -676,6 +908,8 @@ footer {
 
     const t = calm ? 0 : ms / 1000;
 
+    // FLYING EMAIL ANIMATION
+
     mails.forEach((mail, i) => {
 
       const a = t * .6 + i * Math.PI / 2;
@@ -689,6 +923,8 @@ footer {
       mail.rotation.y = Math.sin(a) * .4;
 
     });
+
+    // MENU ROTATION
 
     card.rotation.y = Math.sin(t * .7) * .4;
 
