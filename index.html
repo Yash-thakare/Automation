@@ -1,1026 +1,926 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-<title>GuestJoy Mumbai | Smart QR Menu & Email Automation</title>
-
-<meta name="description"
-content="GuestJoy Mumbai makes dining easier with smart QR menus, guest registration, automated emails and customer engagement for hotels, restaurants and bars.">
-
-<meta name="theme-color" content="#2a1020">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600;700&display=swap"
-rel="stylesheet">
-
-<style>
-
-/* =================================
-   GLOBAL SETTINGS
-================================= */
-
-:root {
-  --bg: #f8f5f6;
-  --ink: #2a1020;
-  --soft: #eee8eb;
-  --line: #d5c3cb;
-  --accent: #f2b84b;
-  --pink: #7a1f45;
-  --dark: #2a1020;
-  --white: #ffffff;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 20px;
-  width: 100%;
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  width: 100%;
-  overflow-x: hidden;
-  background: var(--bg);
-  color: var(--ink);
-  font: 17px/1.6 Karla, sans-serif;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-h1, h2 {
-  font-family: Marcellus, serif;
-  font-weight: 400;
-  line-height: 1.2;
-  margin: 0 0 16px;
-}
-
-h1 {
-  font-size: clamp(38px, 7vw, 76px);
-}
-
-h2 {
-  font-size: clamp(26px, 4vw, 38px);
-}
-
-p {
-  margin-top: 0;
-}
-
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-.wrap {
-  width: 100%;
-  max-width: 1100px;
-  margin: auto;
-  padding: 0 24px;
-}
-
-/* =================================
-   NAVIGATION
-================================= */
-
-nav {
-  min-height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding-top: 15px;
-  padding-bottom: 15px;
-}
-
-nav strong {
-  font-family: Marcellus, serif;
-  font-size: 22px;
-}
-
-nav span {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 22px;
-}
-
-nav a {
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 15px;
-  transition: color .2s;
-}
-
-nav a:hover {
-  color: var(--pink);
-}
-
-/* =================================
-   HERO SECTION
-================================= */
-
-.hero {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: 25px;
-  padding-top: 25px;
-  padding-bottom: 45px;
-}
-
-.hero-content {
-  max-width: 550px;
-}
-
-.hero h1 {
-  text-shadow: 0 0 36px rgba(255,90,140,.2);
-}
-
-.hero p {
-  font-size: 19px;
-  max-width: 500px;
-  margin-bottom: 28px;
-}
-
-.btn {
-  display: inline-block;
-  background: var(--accent);
-  color: #1c1400;
-  padding: 15px 32px;
-  border-radius: 40px;
-  text-decoration: none;
-  font-weight: 700;
-  box-shadow: 0 0 28px rgba(242,184,75,.4);
-  transition: transform .2s, box-shadow .2s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(242,184,75,.5);
-}
-
-/* 3D SCENE */
-
-#scene {
-  height: 470px;
-  width: 100%;
-  overflow: hidden;
-  background: radial-gradient(
-    closest-side,
-    rgba(225,60,120,.4),
-    rgba(242,184,75,.12) 60%,
-    transparent
-  );
-}
-
-#scene canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* =================================
-   BENEFITS SECTIONS
-================================= */
-
-section {
-  padding: 65px 0;
-}
-
-.band {
-  background: var(--soft);
-}
-
-.section-heading {
-  margin-bottom: 25px;
-}
-
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 45px;
-}
-
-li {
-  border-top: 1px solid var(--line);
-  padding: 20px 0;
-  transition: border-color .2s;
-}
-
-li:hover {
-  border-color: var(--accent);
-}
-
-li b {
-  display: block;
-  font: 400 24px Marcellus, serif;
-  color: var(--pink);
-  margin-bottom: 7px;
-}
-
-/* =================================
-   VIDEO SECTION
-================================= */
-
-.video-section {
-  width: 100%;
-  padding: 75px 15px;
-  background: linear-gradient(135deg, #2a1020, #54213b);
-  color: white;
-  text-align: center;
-  overflow: hidden;
-}
-
-.video-label {
-  display: inline-block;
-  background: rgba(242,184,75,.15);
-  border: 1px solid rgba(242,184,75,.6);
-  color: var(--accent);
-  padding: 7px 18px;
-  border-radius: 30px;
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-
-.video-section h2 {
-  color: white;
-  font-size: clamp(28px, 5vw, 42px);
-  margin-bottom: 15px;
-}
-
-.video-section p {
-  color: #f0dce5;
-  max-width: 650px;
-  margin: 0 auto 30px;
-}
-
-/* VIDEO PLAYER */
-
-.video-container {
-  width: 100%;
-  max-width: 950px;
-  aspect-ratio: 16 / 9;
-  position: relative;
-  overflow: hidden;
-  margin: auto;
-  border-radius: 18px;
-  background: #000;
-  border: 2px solid rgba(242,184,75,.6);
-  box-shadow: 0 15px 45px rgba(0,0,0,.4);
-}
-
-.video-container iframe,
-.video-container video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-
-.video-container video {
-  object-fit: contain;
-  background: #000;
-}
-
-.video-caption {
-  margin-top: 20px;
-  color: #f0dce5;
-  font-size: 14px;
-}
-
-/* =================================
-   FOOTER
-================================= */
-
-footer {
-  border-top: 1px solid var(--line);
-  padding: 35px 0;
-  text-align: center;
-}
-
-footer strong {
-  font-family: Marcellus, serif;
-  font-size: 24px;
-}
-
-footer p {
-  margin: 8px 0;
-}
-
-/* =================================
-   TABLET RESPONSIVE
-================================= */
-
-@media(max-width: 768px) {
-
-  .wrap {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-
-  nav {
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    gap: 14px;
-  }
-
-  nav span {
-    justify-content: center;
-    gap: 16px;
-  }
-
-  nav a {
-    font-size: 14px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .hero-content {
-    margin: auto;
-  }
-
-  .hero p {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  #scene {
-    height: 350px;
-  }
-
-  ul {
-    grid-template-columns: 1fr;
-  }
-
-  section {
-    padding: 50px 0;
-  }
-
-  .video-section {
-    padding: 55px 15px;
-  }
-
-  .video-container {
-    border-radius: 14px;
-  }
-}
-
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
-
-@media(max-width: 480px) {
-
-  body {
-    font-size: 16px;
-  }
-
-  .wrap {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  nav strong {
-    font-size: 19px;
-  }
-
-  nav span {
-    gap: 12px;
-  }
-
-  nav a {
-    font-size: 13px;
-  }
-
-  h1 {
-    font-size: 42px;
-  }
-
-  h2 {
-    font-size: 27px;
-  }
-
-  .hero p {
-    font-size: 17px;
-  }
-
-  #scene {
-    height: 290px;
-  }
-
-  section {
-    padding: 42px 0;
-  }
-
-  li b {
-    font-size: 22px;
-  }
-
-  .video-section {
-    padding: 45px 12px;
-  }
-
-  .video-container {
-    border-radius: 10px;
-    border-width: 1px;
-  }
-
-  .video-caption {
-    font-size: 12px;
-  }
-
-  footer {
-    font-size: 14px;
-  }
-}
-
-/* =================================
-   ACCESSIBILITY
-================================= */
-
-@media(prefers-reduced-motion: reduce) {
-
-  html {
-    scroll-behavior: auto;
-  }
-
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GuestJoy Mumbai | Smart Digital Dining Experience</title>
+
+  <meta name="description" content="GuestJoy Mumbai makes dining easier with QR digital menus, guest registration, automated engagement and better restaurant experiences.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      background: #f7f5ef;
+      color: #18332b;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --green: #183c30;
+      --gold: #c39b55;
+      --cream: #f7f5ef;
+      --dark: #101d18;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      width: 100%;
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: 'Marcellus', serif;
+      font-size: 27px;
+      color: var(--green);
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #294137;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 650px;
+      padding: 65px 7%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 35px;
+      background: linear-gradient(120deg, #f7f5ef, #e9eee7);
+    }
+
+    .hero-content {
+      max-width: 570px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 17px;
+      border: 1px solid var(--gold);
+      border-radius: 30px;
+      color: #82612d;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-family: 'Marcellus', serif;
+      font-size: clamp(42px, 5vw, 67px);
+      line-height: 1.15;
+      margin-bottom: 23px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #64746c;
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      padding: 15px 27px;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    .primary-btn:hover {
+      background: #315a48;
+      transform: translateY(-3px);
+    }
+
+    #scene {
+      width: 100%;
+      height: 480px;
+      position: relative;
+    }
+
+    /* COMMON SECTION */
+
+    section {
+      padding: 80px 7%;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading small {
+      color: var(--gold);
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      font-family: 'Marcellus', serif;
+      font-size: clamp(30px, 4vw, 43px);
+      margin: 13px 0;
+    }
+
+    .section-heading p {
+      color: #758079;
+      line-height: 1.7;
+    }
+
+    /* BENEFIT CARDS */
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .benefit-card {
+      background: white;
+      padding: 30px 23px;
+      border-radius: 12px;
+      border: 1px solid #e9e6dc;
+      transition: .3s;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px #183c3014;
+    }
+
+    .benefit-icon {
+      font-size: 35px;
+      margin-bottom: 17px;
+    }
+
+    .benefit-card h3 {
+      font-family: 'Marcellus', serif;
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .benefit-card p {
+      color: #758079;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* OWNER SECTION */
+
+    .owners {
+      background: #183c30;
+      color: white;
+    }
+
+    .owners .section-heading p {
+      color: #c5d0c8;
+    }
+
+    .owners .benefit-card {
+      background: #254b3d;
+      border: 1px solid #426353;
+    }
+
+    .owners .benefit-card h3 {
+      color: #fff;
+    }
+
+    .owners .benefit-card p {
+      color: #d0dbd4;
+    }
+
+    /* HOW IT WORKS */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .step {
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .step-number {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      margin: 0 auto 20px;
+      border: 3px solid var(--gold);
+    }
+
+    .step h3 {
+      font-family: 'Marcellus', serif;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: #758079;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* VIDEO SECTION */
+
+    .video-section {
+      background: #101d18;
+      color: white;
+      text-align: center;
+      padding: 75px 5%;
+    }
+
+    .video-section h2 {
+      font-family: 'Marcellus', serif;
+      font-size: clamp(30px, 4vw, 45px);
+      margin-bottom: 15px;
+    }
+
+    .video-section p {
+      color: #c4cec8;
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .video-wrapper {
+      max-width: 950px;
+      width: 100%;
+      margin: auto;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 45px #0006;
+    }
+
+    .video-wrapper iframe,
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      display: block;
+      border: none;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .video-note {
+      font-size: 12px;
+      color: #aebbb3;
+      margin-top: 15px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0a1511;
+      color: white;
+      padding: 35px 7%;
+      text-align: center;
+    }
+
+    footer h2 {
+      font-family: 'Marcellus', serif;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: #b9c4bd;
+      font-size: 13px;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 55px;
+      }
+
+      .hero-content {
+        margin: auto;
+      }
+
+      #scene {
+        height: 380px;
+      }
+
+      .benefit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+      nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .logo {
+        font-size: 24px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 45px 6% 20px;
+        min-height: auto;
+        gap: 5px;
+      }
+
+      .hero h1 {
+        font-size: 41px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      #scene {
+        height: 310px;
+      }
+
+      section {
+        padding: 55px 5%;
+      }
+
+      .benefit-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .benefit-card {
+        padding: 24px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .video-section {
+        padding: 50px 12px;
+      }
+
+      .video-wrapper {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 9px;
+      }
+
+      .video-section p {
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- =================================
-     NAVIGATION
-================================= -->
+  <!-- NAVIGATION -->
 
-<nav class="wrap">
+  <nav>
+    <div class="logo">GuestJoy <span>Mumbai</span></div>
 
-  <strong>GuestJoy Mumbai</strong>
+    <div class="nav-links">
+      <a href="#guests">Customers</a>
+      <a href="#owners">Owners</a>
+      <a href="#how">How It Works</a>
+      <a href="#video">Watch Video</a>
+    </div>
+  </nav>
 
-  <span>
-    <a href="#guests">Customers</a>
-    <a href="#owners">Owners</a>
-    <a href="#how">How it works</a>
-    <a href="#video">Watch Video</a>
-  </span>
+  <!-- HERO -->
 
-</nav>
+  <header class="hero">
 
+    <div class="hero-content">
+      <div class="tag">SMART DIGITAL DINING</div>
 
-<!-- =================================
-     HERO
-================================= -->
+      <h1>
+        Scan, relax<br>
+        and <span>enjoy</span><br>
+        your visit.
+      </h1>
 
-<header class="wrap hero">
+      <p>
+        Discover a smarter dining experience with GuestJoy Mumbai.
+        Scan the QR code, explore the digital menu and enjoy a
+        comfortable and seamless restaurant experience.
+      </p>
 
-  <div class="hero-content">
-
-    <h1>Scan, relax and enjoy your visit</h1>
-
-    <p>
-      QR menus and automatic emails for hotels,
-      restaurants and bars in Mumbai.
-      Experience smarter dining with GuestJoy.
-    </p>
-
-    <a class="btn" href="#how">
-      See how it works
-    </a>
-
-  </div>
-
-  <div
-    id="scene"
-    role="img"
-    aria-label="3D restaurant table with a digital menu and flying emails">
-  </div>
-
-</header>
-
-
-<!-- =================================
-     CUSTOMER BENEFITS
-================================= -->
-
-<section id="guests" class="band">
-
-  <div class="wrap">
-
-    <h2 class="section-heading">For your customers</h2>
-
-    <ul>
-
-      <li>
-        <b>Instant digital menu</b>
-        Scan the table QR code and browse the menu without waiting for a printed card.
-      </li>
-
-      <li>
-        <b>Comfortable dining</b>
-        Request waiter assistance from your phone, with your table already identified.
-      </li>
-
-      <li>
-        <b>Feedback and offers</b>
-        Share feedback and receive birthday offers and special promotions.
-      </li>
-
-      <li>
-        <b>Personal and contactless</b>
-        Explore food and beverages conveniently on your own smartphone.
-      </li>
-
-    </ul>
-
-  </div>
-
-</section>
-
-
-<!-- =================================
-     OWNER BENEFITS
-================================= -->
-
-<section id="owners">
-
-  <div class="wrap">
-
-    <h2 class="section-heading">
-      For hotel, restaurant and bar owners
-    </h2>
-
-    <ul>
-
-      <li>
-        <b>Lower operating costs</b>
-        Reduce printing costs and update your digital menu whenever needed.
-      </li>
-
-      <li>
-        <b>Know your customers</b>
-        Maintain guest registration and table-wise visit information.
-      </li>
-
-      <li>
-        <b>Bring guests back</b>
-        Automate welcome emails, birthday wishes and promotional campaigns.
-      </li>
-
-      <li>
-        <b>Improve reviews and SEO</b>
-        Collect customer feedback, improve service quality and strengthen your online reputation and local SEO visibility.
-      </li>
-
-    </ul>
-
-  </div>
-
-</section>
-
-
-<!-- =================================
-     HOW IT WORKS
-================================= -->
-
-<section id="how" class="band">
-
-  <div class="wrap">
-
-    <h2 class="section-heading">How it works</h2>
-
-    <ul>
-
-      <li>
-        <b>1. Scan</b>
-        The guest scans the QR code placed on the restaurant table.
-      </li>
-
-      <li>
-        <b>2. Register</b>
-        The guest enters their name, email and mobile number.
-      </li>
-
-      <li>
-        <b>3. Explore</b>
-        The digital menu opens on their smartphone.
-      </li>
-
-      <li>
-        <b>4. Enjoy</b>
-        An automated welcome email is sent, subject to guest consent.
-      </li>
-
-    </ul>
-
-  </div>
-
-</section>
-
-
-<!-- =================================
-     PROMOTIONAL VIDEO
-================================= -->
-
-<section id="video" class="video-section">
-
-  <div class="wrap">
-
-    <div class="video-label">
-      GUESTJOY MUMBAI EXPERIENCE
+      <a href="#how" class="primary-btn">Discover GuestJoy</a>
     </div>
 
-    <h2>Experience GuestJoy in Action</h2>
+    <div id="scene"></div>
+
+  </header>
+
+  <!-- CUSTOMER BENEFITS -->
+
+  <section id="guests">
+
+    <div class="section-heading">
+      <small>FOR OUR GUESTS</small>
+      <h2>A Better Experience for Every Guest</h2>
+      <p>Simple technology designed to make every restaurant visit comfortable.</p>
+    </div>
+
+    <div class="benefit-grid">
+
+      <div class="benefit-card">
+        <div class="benefit-icon">📱</div>
+        <h3>Instant Digital Menu</h3>
+        <p>Scan the table QR code and access the restaurant menu directly on your mobile.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">🍽️</div>
+        <h3>Comfortable Dining</h3>
+        <p>Explore food and beverages comfortably without waiting for a physical menu.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">🎁</div>
+        <h3>Offers and Updates</h3>
+        <p>Receive useful restaurant updates, offers and special occasion messages with consent.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">⭐</div>
+        <h3>Easy Feedback</h3>
+        <p>Share your dining experience and help restaurants improve their services.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RESTAURANT OWNER BENEFITS -->
+
+  <section class="owners" id="owners">
+
+    <div class="section-heading">
+      <small>FOR RESTAURANT OWNERS</small>
+      <h2>Grow Your Hospitality Business</h2>
+      <p>Digital tools to improve guest engagement, operations and online visibility.</p>
+    </div>
+
+    <div class="benefit-grid">
+
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <h3>Lower Operating Costs</h3>
+        <p>Reduce repeated menu printing and simplify menu updates using digital technology.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">👥</div>
+        <h3>Know Your Customers</h3>
+        <p>Build a guest database through transparent registration and consent-based communication.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">📩</div>
+        <h3>Bring Guests Back</h3>
+        <p>Send welcome emails, birthday offers and promotional updates to opted-in customers.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">📈</div>
+        <h3>Reviews and SEO</h3>
+        <p>Collect genuine feedback, encourage honest reviews and strengthen your online presence.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HOW IT WORKS -->
+
+  <section id="how">
+
+    <div class="section-heading">
+      <small>FOUR SIMPLE STEPS</small>
+      <h2>How GuestJoy Works</h2>
+      <p>A smooth journey from sitting at the table to enjoying your meal.</p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Scan QR Code</h3>
+        <p>Guests scan the QR code placed on their restaurant table.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Register</h3>
+        <p>Guests enter their name, email and mobile number where registration is required.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Explore Menu</h3>
+        <p>The digital menu opens on their smartphone for easy browsing.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Enjoy Your Visit</h3>
+        <p>Guests enjoy their meal and can share feedback about their experience.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROMOTIONAL VIDEO -->
+
+  <section class="video-section" id="video">
+
+    <h2>Experience GuestJoy Mumbai</h2>
 
     <p>
-      Discover how QR menus and smart automation
-      make every guest experience more comfortable.
-      Scan, explore and enjoy!
+      Discover how QR technology creates a comfortable,
+      modern and memorable dining experience.
     </p>
 
-    <div class="video-container" id="guestjoy-video-container">
+    <div class="video-wrapper">
 
       <!--
-        GOOGLE DRIVE OPTION
-
-        This option uses your original Google Drive video.
-        Autoplay is requested but not guaranteed by Google Drive
-        or mobile browser policies.
+        OPTION A: GOOGLE DRIVE VIDEO
+        This is the current video configuration.
+        The Drive file must be shared as Anyone with the link - Viewer.
       -->
 
       <iframe
-        id="guestjoy-drive-video"
-        src="https://drive.google.com/file/d/1keBBNkD9kLvH2-ckAN3HcRKkTV-mCtMN/preview?autoplay=1"
+        src="https://drive.google.com/file/d/1keBBNkD9kLvH2-ckAN3HcRKkTV-mCtMN/preview"
         title="GuestJoy Mumbai Promotional Video"
         allow="autoplay; fullscreen; picture-in-picture"
-        allowfullscreen
-        loading="lazy">
+        allowfullscreen>
       </iframe>
 
       <!--
-        FOR RELIABLE MUTED AUTOPLAY:
+        OPTION B: CLOUDFLARE R2 DIRECT MP4
 
-        To use Cloudflare R2 instead:
-        1. Upload your MP4 video to R2.
-        2. Configure a public custom domain.
-        3. Replace the iframe above with the video element below.
-        4. Set the MP4 URL in the source.
+        For better mobile compatibility:
+        1. Upload your MP4 video to Cloudflare R2.
+        2. Enable public access or use a public custom domain.
+        3. Replace the iframe above with this video element.
+        4. Replace YOUR_PUBLIC_MP4_URL with your real video URL.
 
-        <video autoplay muted loop playsinline controls preload="metadata">
-          <source src="YOUR_R2_PUBLIC_MP4_URL" type="video/mp4">
+        <video controls autoplay muted loop playsinline preload="metadata">
+          <source src="YOUR_PUBLIC_MP4_URL" type="video/mp4">
           Your browser does not support video playback.
         </video>
       -->
 
     </div>
 
-    <div class="video-caption">
-      GuestJoy Mumbai | Smart QR Menu & Email Automation
+    <div class="video-note">
+      For the best experience, tap the play button if playback does not start automatically.
     </div>
 
-  </div>
+  </section>
 
-</section>
+  <!-- FOOTER -->
 
+  <footer>
+    <h2>GuestJoy Mumbai</h2>
+    <p>Making every dining experience smarter, simpler and more memorable.</p>
+    <p style="margin-top:12px;">© 2026 GuestJoy Mumbai. All rights reserved.</p>
+  </footer>
 
-<!-- =================================
-     FOOTER
-================================= -->
+  <!-- THREE.JS 3D ANIMATION -->
 
-<footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <div class="wrap">
+  <script>
+    const container = document.getElementById("scene");
 
-    <strong>GuestJoy Mumbai</strong>
+    if (container && window.THREE) {
 
-    <p>
-      Smart QR Menu & Customer Experience Automation
-    </p>
+      const scene = new THREE.Scene();
 
-    <p>
-      Mumbai, India | Hotels | Restaurants | Bars
-    </p>
-
-    <p>
-      To book a demo, speak to our team.
-    </p>
-
-    &copy; 2026 GuestJoy Mumbai. All rights reserved.
-
-  </div>
-
-</footer>
-
-
-<!-- =================================
-     THREE.JS 3D ANIMATION
-================================= -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-<script>
-
-(function() {
-
-  const box = document.getElementById('scene');
-
-  if (!window.THREE || !box) return;
-
-  let renderer;
-
-  try {
-
-    renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true
-    });
-
-  } catch(e) {
-
-    box.style.display = 'none';
-    return;
-
-  }
-
-  renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, 2)
-  );
-
-  box.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-
-  const camera = new THREE.PerspectiveCamera(
-    40, 1, 0.1, 50
-  );
-
-  /* LIGHTING */
-
-  scene.add(
-    new THREE.HemisphereLight(
-      0xffe6ee,
-      0x3a1430,
-      .8
-    )
-  );
-
-  const pink = new THREE.PointLight(
-    0xff3d85,
-    1.4,
-    9
-  );
-
-  pink.position.set(-3, 1, 1);
-  scene.add(pink);
-
-  const sun = new THREE.DirectionalLight(
-    0xffe4b8,
-    .7
-  );
-
-  sun.position.set(3, 6, 4);
-  scene.add(sun);
-
-  const world = new THREE.Group();
-
-  scene.add(world);
-
-  /* OBJECT CREATION */
-
-  function add(geo, color, x, y, z, parent) {
-
-    const material = new THREE.MeshStandardMaterial({
-      color: color,
-      roughness: .45
-    });
-
-    const mesh = new THREE.Mesh(geo, material);
-
-    mesh.position.set(x, y, z);
-
-    (parent || world).add(mesh);
-
-    return mesh;
-  }
-
-  const cyl = (a, b, h) =>
-    new THREE.CylinderGeometry(a, b, h, 48);
-
-  /* TABLE */
-
-  add(
-    cyl(2, 2, .18),
-    0x3a1a22,
-    0, -.8, 0
-  );
-
-  /* GOLDEN TABLE BORDER */
-
-  const ring = add(
-    new THREE.TorusGeometry(2, .03, 8, 90),
-    0xf2b84b,
-    0, -.71, 0
-  );
-
-  ring.rotation.x = Math.PI / 2;
-
-  /* TABLE LEG */
-
-  add(
-    cyl(.16, .16, 1.3),
-    0x8a6a3a,
-    0, -1.5, 0
-  );
-
-  /* TABLE BASE */
-
-  add(
-    cyl(.9, 1, .12),
-    0x8a6a3a,
-    0, -2.15, 0
-  );
-
-  /* PLATE */
-
-  add(
-    cyl(.55, .4, .07),
-    0xffffff,
-    -.9, -.66, .7
-  );
-
-  /* GLASS */
-
-  add(
-    cyl(.18, .13, .6),
-    0xe8a020,
-    .9, -.4, .8
-  );
-
-  /* DIGITAL MENU CARD */
-
-  const card = new THREE.Group();
-
-  card.position.set(0, .15, 0);
-
-  world.add(card);
-
-  add(
-    new THREE.BoxGeometry(1.1, 1.55, .08),
-    0x7a1f45,
-    0, 0, 0,
-    card
-  );
-
-  [.45, .15, -.1, -.35].forEach((y, i) => {
-
-    add(
-      new THREE.BoxGeometry(
-        i ? .75 : .5,
-        .08,
-        .02
-      ),
-      i ? 0xeaf4f0 : 0xe8a020,
-      0, y, .05,
-      card
-    );
-
-  });
-
-  /* FLYING EMAIL ENVELOPES */
-
-  const mails = [0, 1, 2, 3].map(i => {
-
-    const group = new THREE.Group();
-
-    world.add(group);
-
-    add(
-      new THREE.BoxGeometry(.55, .36, .04),
-      0xfff8ea,
-      0, 0, 0,
-      group
-    );
-
-    [-1, 1].forEach(s => {
-
-      const flap = add(
-        new THREE.BoxGeometry(.33, .025, .01),
-        0xe8a020,
-        s * .13,
-        .06,
-        .027,
-        group
+      const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        1000
       );
 
-      flap.rotation.z = s * .55;
+      camera.position.set(0, 4.5, 8);
+      camera.lookAt(0, 0, 0);
 
-    });
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true
+      });
 
-    return group;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-  });
-
-  /* RESPONSIVE CAMERA */
-
-  function resize() {
-
-    const w = box.clientWidth;
-    const h = box.clientHeight;
-
-    if (!w || !h) return;
-
-    renderer.setSize(w, h);
-
-    camera.aspect = w / h;
-
-    const d = Math.max(1, 1 / camera.aspect);
-
-    camera.position.set(
-      0,
-      1.4 * d,
-      7 * d
-    );
-
-    camera.lookAt(0, -.4, 0);
-
-    camera.updateProjectionMatrix();
-
-  }
-
-  window.addEventListener('resize', resize);
-
-  resize();
-
-  /* ANIMATION */
-
-  const calm = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
-
-  function draw(ms) {
-
-    const t = calm ? 0 : ms / 1000;
-
-    /* EMAIL MOVEMENT */
-
-    mails.forEach((mail, i) => {
-
-      const a = t * .6 + i * Math.PI / 2;
-
-      mail.position.set(
-        Math.cos(a) * 2,
-        .5 + Math.sin(t * 1.5 + i) * .3,
-        Math.sin(a) * 2
+      renderer.setSize(
+        container.clientWidth,
+        container.clientHeight
       );
 
-      mail.rotation.y = Math.sin(a) * .4;
+      container.appendChild(renderer.domElement);
 
-    });
+      // LIGHTING
 
-    /* MENU ROTATION */
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x687b65, 2));
 
-    card.rotation.y = Math.sin(t * .7) * .4;
+      const light = new THREE.DirectionalLight(0xffffff, 2);
+      light.position.set(4, 8, 5);
+      scene.add(light);
 
-    renderer.render(scene, camera);
+      // TABLE GROUP
 
-  }
+      const table = new THREE.Group();
+      scene.add(table);
 
-  renderer.setAnimationLoop(draw);
+      // TABLE TOP
 
-})();
+      const woodMaterial = new THREE.MeshStandardMaterial({
+        color: 0x795338,
+        roughness: 0.4
+      });
 
-</script>
+      const top = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.4, 2.4, 0.22, 64),
+        woodMaterial
+      );
+
+      top.position.y = 0;
+      table.add(top);
+
+      // GOLDEN EDGE
+
+      const goldMaterial = new THREE.MeshStandardMaterial({
+        color: 0xc49a51,
+        metalness: 0.7,
+        roughness: 0.3
+      });
+
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(2.4, 0.055, 12, 80),
+        goldMaterial
+      );
+
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.12;
+      table.add(ring);
+
+      // TABLE LEG
+
+      const leg = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.45, 2.4, 32),
+        woodMaterial
+      );
+
+      leg.position.y = -1.3;
+      table.add(leg);
+
+      // BASE
+
+      const base = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.2, 1.3, 0.16, 40),
+        goldMaterial
+      );
+
+      base.position.y = -2.5;
+      table.add(base);
+
+      // PLATE
+
+      const plate = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.65, 0.65, 0.06, 48),
+        new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          roughness: 0.2
+        })
+      );
+
+      plate.position.set(-0.7, 0.16, 0.15);
+      table.add(plate);
+
+      // MENU CARD
+
+      const menuGroup = new THREE.Group();
+
+      const card = new THREE.Mesh(
+        new THREE.BoxGeometry(0.9, 1.2, 0.06),
+        new THREE.MeshStandardMaterial({
+          color: 0xf4e8c9,
+          roughness: 0.8
+        })
+      );
+
+      menuGroup.add(card);
+
+      const menuBorder = new THREE.Mesh(
+        new THREE.BoxGeometry(0.78, 1.08, 0.02),
+        goldMaterial
+      );
+
+      menuBorder.position.z = 0.04;
+      menuGroup.add(menuBorder);
+
+      menuGroup.position.set(0.8, 0.85, 0.1);
+      menuGroup.rotation.x = -0.15;
+      menuGroup.rotation.z = -0.2;
+
+      table.add(menuGroup);
+
+      // GLASS
+
+      const glass = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.22, 0.65, 32, 1, true),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xa8d8e8,
+          transparent: true,
+          opacity: 0.35,
+          roughness: 0.1
+        })
+      );
+
+      glass.position.set(-1.3, 0.52, -0.6);
+      table.add(glass);
+
+      // FLOATING ENVELOPES
+
+      const envelopes = [];
+
+      const envelopeMaterial = new THREE.MeshStandardMaterial({
+        color: 0xe7d2a8
+      });
+
+      for (let i = 0; i < 4; i++) {
+
+        const envelope = new THREE.Group();
+
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(0.5, 0.32, 0.05),
+          envelopeMaterial
+        );
+
+        envelope.add(body);
+
+        const flap = new THREE.Mesh(
+          new THREE.ConeGeometry(0.19, 0.16, 4),
+          goldMaterial
+        );
+
+        flap.rotation.z = Math.PI;
+        flap.position.z = 0.04;
+        flap.position.y = 0.02;
+        envelope.add(flap);
+
+        envelope.position.set(
+          Math.cos(i * Math.PI / 2) * 2.9,
+          1 + i * 0.35,
+          Math.sin(i * Math.PI / 2) * 1.7
+        );
+
+        scene.add(envelope);
+        envelopes.push(envelope);
+      }
+
+      // RESPONSIVE RESIZE
+
+      function resizeScene() {
+
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+
+        if (!width || !height) return;
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
+      }
+
+      window.addEventListener("resize", resizeScene);
+
+      // ANIMATION
+
+      let animationId;
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      function animate() {
+
+        animationId = requestAnimationFrame(animate);
+
+        if (!reduceMotion) {
+
+          table.rotation.y += 0.003;
+
+          menuGroup.rotation.z =
+            -0.2 + Math.sin(Date.now() * 0.001) * 0.04;
+
+          envelopes.forEach((envelope, index) => {
+
+            envelope.position.y =
+              1.2 + index * 0.35 +
+              Math.sin(Date.now() * 0.0015 + index) * 0.2;
+
+            envelope.rotation.y += 0.008;
+          });
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      window.addEventListener("pagehide", () => {
+        cancelAnimationFrame(animationId);
+        window.removeEventListener("resize", resizeScene);
+        renderer.dispose();
+      });
+    }
+  </script>
 
 </body>
 </html>
