@@ -47,8 +47,7 @@ li b{display:block;font:400 24px Marcellus,serif;color:var(--pink);margin-bottom
 .video-section h2{color:#fff;font-size:clamp(28px,5vw,42px);margin-bottom:15px}
 .video-section p{color:#f0dce5;max-width:650px;margin:0 auto 30px}
 .video-container{width:100%;max-width:500px;height:500px;position:relative;overflow:hidden;margin:0 auto;border-radius:18px;background:#000;border:2px solid rgba(242,184,75,.6);box-shadow:0 15px 45px rgba(0,0,0,.4)}
-.video-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f2b84b;font-weight:700;text-decoration:none}
-.video-play span{width:90px;height:90px;border-radius:50%;background:#f2b84b;color:#2a1020;display:flex;align-items:center;justify-content:center;font-size:34px}
+.video-container video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;display:block;opacity:1;filter:none}
 .video-caption{margin-top:20px;color:#f0dce5;font-size:14px}
 
 footer{border-top:1px solid var(--line);padding:35px 0;text-align:center}
@@ -155,7 +154,7 @@ html{scroll-behavior:auto}
     <h2>Experience GuestJoy in Action</h2>
     <p>Discover how QR menus and smart automation make every guest experience more comfortable. Scan, explore and enjoy!</p>
     <div class="video-container" id="guestjoy-video-container">
-      <a class="video-play" href="https://drive.google.com/file/d/1keBBNkD9kLvH2-ckAN3HcRKkTV-mCtMN/view?usp=drive_link" target="_blank" rel="noopener"><span aria-hidden="true">&#9654;</span>Watch the video</a>
+      <video src="guestjoy-video.mp4" autoplay muted loop playsinline controls preload="auto"></video>
     </div>
     <div class="video-caption">GuestJoy Mumbai | Smart QR Menu & Email Automation</div>
   </div>
